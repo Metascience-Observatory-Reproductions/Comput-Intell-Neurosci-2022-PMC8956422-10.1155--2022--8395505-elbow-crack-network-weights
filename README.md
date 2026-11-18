@@ -11,6 +11,10 @@
 
 Xiaohong Li, Xianghui Li, Bin Chen. "Prediction Model of Stress Intensity Factor of Circumferential Through Crack in Elbow Based on Neural Network". *Computational Intelligence and Neuroscience*, 2022, article 8395505. DOI: [10.1155/2022/8395505](https://doi.org/10.1155/2022/8395505). Europe PMC: [PMC8956422](https://europepmc.org/article/MED/35341194).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Table
 
 Table 1, "Network connection weights and thresholds", is printed in six blocks (hidden nodes 1-10, 11-20, 21-30, 31-40, 41-50, 51-58). Each block lists, for every hidden node, three input weights (rows "Input node i"), one "Output node j" weight and one "Threshold b". The last block also has one value, -0.1685, in a column headed "Output node 1". It is the next draw in the stream after the output weights, so we read it as the output node's threshold. The paper does not label it.
@@ -168,7 +172,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated.** None in the article.
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
