@@ -33,10 +33,25 @@ The paper does not name MATLAB, and says nothing about how the weights in Table 
 `replay.py` regenerates Table 1 from the first 5,006 draws of the legacy MATLAB generator seeded with 0. The probable original code is:
 
 ```matlab
-rand('state', 0);   % legacy generator (also MATLAB's start-up state up to R2006b)
-% ... 4773 draws are used before the network is created (not identified) ...
-net = newff(minmax(P), [58 1], {'tansig','purelin'}, 'trainlm');   % default initialisation
-% hidden layer: Nguyen-Widrow;  output layer: rands(1,58) weights and rands(1,1) threshold
+rand('state', 0);                         % legacy generator (also MATLAB's start-up state up to R2006b)
+rand(4773, 1);                            % draws 0-4772 are used before the network is created (not identified)
+
+S = 58;  R = 3;                           % 3 inputs, 58 hidden nodes, 1 output node
+len = 0.7 * S^(1/R) * 2;                  % Nguyen-Widrow length of each input-weight vector, 5.4192
+
+% hidden layer (draws 4773-4946), the default initialisation of newff (Nguyen-Widrow)
+w = -1 + 2 * rand(S, R);                  % rands(58,3), filled column by column
+IW = w ./ repmat(sqrt(sum(w.^2, 2)), 1, R) * len;   % Table 1 "Input node i=1", "i=2", "i=3" (row j = hidden node j)
+b1 = sign(w(:, 1)) .* len .* linspace(-1, 1, S)';   % Table 1 "Threshold b" (hidden nodes)
+
+% output layer (draws 4947-5005), the default initialisation of newff (rands)
+LW = -1 + 2 * rand(1, S);                 % Table 1 "Output node j" (draws 4947-5004)
+b2 = -1 + 2 * rand;                       % Table 1 "Output node 1" threshold (draw 5005)
+
+disp(round(IW * 1e4) / 1e4);              % Table 1, three input-weight columns
+disp(round(LW' * 1e4) / 1e4);             % Table 1, output weight column
+disp(round(b1 * 1e4) / 1e4);              % Table 1, threshold column
+disp(round(b2 * 1e4) / 1e4);              % Table 1, output-node threshold
 ```
 
 (`newff` was not run here: no MATLAB on this machine. `replay.py` implements the initialisation in NumPy.)
